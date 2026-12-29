@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YVC Activity Book</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #eef5ff;
+  color: #17365d;
+}
+header {
+  background: linear-gradient(135deg,#0756a5,#102c59);
+  color: white;
+  text-align: center;
+  padding: 45px 15px;
+}
+.container {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #b9cce5;
+}
+input, textarea, button {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #c5d8ef;
+  border-radius: 9px;
+  font-size: 16px;
+}
+button {
+  background: #0756a5;
+  color: white;
+  border: none;
+}
+.activity {
+  background: #eef5ff;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>📘 YVC Activity Book</h1>
+<p>สมุดกิจกรรม YVC ออนไลน์</p>
+<p>บันทึกกิจกรรม สะสมประสบการณ์ สร้างอนาคต</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>📝 บันทึกกิจกรรม</h2>
+<form id="activityForm">
+<label>ชื่อกิจกรรม</label>
+<input id="activityName" required placeholder="กรอกชื่อกิจกรรม">
+
+<label>วันที่เข้าร่วม</label>
+<input id="activityDate" type="date" required>
+
+<label>รายละเอียดกิจกรรม</label>
+<textarea id="activityDetail" placeholder="รายละเอียดกิจกรรม"></textarea>
+
+<button type="submit">บันทึกกิจกรรม</button>
+</form>
+<h2>📚 รายการกิจกรรม</h2>
+<div id="activityList">ยังไม่มีรายการกิจกรรม</div>
+</div>
+</div>
+
+<footer>© 2026 YVC Activity Book</footer>
+
+<script>
+document.getElementById("activityForm").addEventListener("submit",function(e){
+e.preventDefault();
+const name=document.getElementById("activityName").value;
+const date=document.getElementById("activityDate").value;
+const detail=document.getElementById("activityDetail").value;
+const item=document.createElement("div");
+item.className="activity";
+const title=document.createElement("h3");
+title.textContent=name;
+const dateText=document.createElement("p");
+dateText.textContent="วันที่: "+date;
+const detailText=document.createElement("p");
+detailText.textContent=detail;
+item.append(title,dateText,detailText);
+const list=document.getElementById("activityList");
+if(list.textContent.includes("ยังไม่มีรายการ")) list.textContent="";
+list.appendChild(item);
+this.reset();
+});
+</script>
+</body>
+</html>
